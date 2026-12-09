@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import W from './workflow-engine.js';
+import B from './engine.js';
+const html=fs.readFileSync('index.html','utf8');
+for(const [,name] of html.matchAll(/(?:src|href)="([\w.-]+\.(?:js|css))"/g))assert.ok(fs.existsSync(name),name);
+assert.match(html,/v1\.0/);
+assert.match(html,/href="\?demo=1"/);
+const state=W.snapshot(B.demo,'가상 데이터',null,null,{});
+assert.throws(()=>W.restore(JSON.stringify({...state,reference:{rows:[null]}}),B.analyze));
+assert.throws(()=>W.restore(JSON.stringify({...state,review:{0:{status:'검토 대기',history:[null]}}}),B.analyze));
+assert.equal(W.restore(JSON.stringify(state),B.analyze).rows.length,B.demo.length);
+console.log('Release tests passed: static assets, demo entry, backup validation.');

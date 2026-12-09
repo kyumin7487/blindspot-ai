@@ -22,6 +22,6 @@ $('docReset').onclick=()=>{if(docs.length&&!confirm('문서 작업공간의 모�
 $('docRunAll').onclick=()=>run(docs);$('docFilter').onchange=renderCandidates;
 $('checkModel').onclick=async()=>{const b=$('checkModel');b.disabled=true;try{const j=await request('/api/ai/status');$('aiConnection').textContent=j.available?`연결 · ${j.model}`:`모델 미설치·미연결 · ${j.model}`;msg(j.available?'로컬 Ollama 모델을 확인했습니다. 추출을 실행하세요.':'Ollama 실행 및 모델 설치 여부를 확인하세요.')}catch(e){$('aiConnection').textContent='정적 데모 / 로컬 연결 필요';msg(e.message)}finally{b.disabled=false}};
 $('docApply').onclick=()=>{if(!active().length)return;if(!confirm('현재 대시보드 데이터와 검토 의견을 승인 문서 기록으로 교체할까요? 기존 데이터는 먼저 내보내세요.'))return;load(active(),workspace==='demo'?'가상 문서 · 승인 근거':'승인 문서 · 담당자 검토',{kind:'documents',source:{name:workspace==='demo'?'가상 문서':'사용자 제공 문서'},filename:`${docs.length}개 문서`,loadedAt:new Date().toISOString()});show('queue');toast('승인된 근거를 분석 데이터로 적용했습니다.')};
-$('docExport').onclick=()=>{dl('blindspot-document-evidence.json',JSON.stringify({version:'0.4',workspace,documents:docs,candidates,approvedRecords:active(),crossReview:approvedAnalysis(),warning:'가상 문서는 실제 데이터가 아님. 검토 후보이며 안전성 판정이 아님.'},null,2),'application/json');toast('문서 검토 자료를 내보냈습니다.')};
+$('docExport').onclick=()=>{dl('blindspot-document-evidence.json',JSON.stringify({version:'1.0',workspace,documents:docs,candidates,approvedRecords:active(),crossReview:approvedAnalysis(),warning:'가상 문서는 실제 데이터가 아님. 검토 후보이며 안전성 판정이 아님.'},null,2),'application/json');toast('문서 검토 자료를 내보냈습니다.')};
 renderAll();
 })();

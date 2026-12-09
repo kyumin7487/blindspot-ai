@@ -1,0 +1,11 @@
+{
+  "name": "blindspot-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Evidence gap detection and follow-up review prototype",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node test.mjs && node test-documents.mjs && node test-geo.mjs && node test-workflow.mjs && node test-release.mjs"
+  },
+  "engines": {"node": ">=18"}
+}
